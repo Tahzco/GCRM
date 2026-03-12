@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gulf Coast Repair</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--navy:#0F2A44;
+--steel:#5A6772;
+--accent:#F47A20;
+--light:#F4F6F8;
+--white:#ffffff;
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:"Open Sans", Arial, Helvetica, sans-serif;
+color:#222;
+}
+
+header{
+background:var(--navy);
+color:white;
+position:sticky;
+top:0;
+z-index:50;
+}
+
+.topbar{
+max-width:1200px;
+margin:0 auto;
+padding:14px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand{
+display:flex;
+flex-direction:column;
+}
+
+.brand .name{
+font-family:"Montserrat";
+font-weight:700;
+font-size:20px;
+}
+
+.brand .tag{
+font-size:12px;
+opacity:.8;
+margin-top:4px;
+}
+
+nav{
+display:flex;
+gap:18px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+font-size:14px;
+}
+
+.nav-cta{
+background:var(--accent);
+padding:10px 14px;
+border-radius:6px;
+font-weight:700;
+}
+
+.hero{
+
+min-height:560px;
+
+background:
+linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+url("shipping-hero.png") center/cover no-repeat;
+
+display:flex;
+align-items:center;
+
+color:white;
+
+}
+
+.hero-inner{
+max-width:1200px;
+margin:0 auto;
+padding:72px 18px;
+}
+
+.hero-content{
+max-width:680px;
+}
+
+.hero h1{
+font-family:"Montserrat";
+font-size:52px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 22px;
+border-radius:8px;
+font-weight:700;
+text-decoration:none;
+margin-right:10px;
+}
+
+.btn-primary{
+background:var(--accent);
+color:white;
+}
+
+.btn-secondary{
+border:2px solid white;
+color:white;
+}
+
+.trust-strip{
+background:#F4F6F8;
+padding:18px;
+}
+
+.trust-inner{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="topbar">
+
+<div class="brand">
+<div class="name">Gulf Coast Repair</div>
+<div class="tag">Industrial Repair • Precision Machining • Fabrication</div>
+</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Services</a>
+<a href="#">Capabilities</a>
+<a href="#">Projects</a>
+<a href="#">Contact</a>
+<a class="nav-cta" href="#">Request a Quote</a>
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="hero-content">
+
+<h1>Precision Shipping & Receiving</h1>
+
+<p>
+Secure handling, packaging, and dependable delivery of
+critical industrial equipment and components.
+</p>
+
+<a href="#" class="btn btn-primary">Request a Quote</a>
+<a href="#" class="btn btn-secondary">View Services</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="trust-strip">
+
+<div class="trust-inner">
+
+<strong>Trusted by Gulf Coast Industry</strong>
+
+<div>
+Oil & Gas • Manufacturing • Defense • Industrial Processing
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>

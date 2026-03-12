@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Gulf Coast Repair & Machine Shop</title>
+  <meta name="description" content="View representative machining, repair, and fabrication projects completed by Gulf Coast Repair & Machine Shop for industrial clients across the Gulf Coast." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#0F2A44;
+      --accent:#F47A20;
+      --bg:#EDE6E6;
+      --muted:#F4F6F8;
+      --text:#1b1f23;
+      --sub:#4a5560;
+      --border:rgba(0,0,0,0.08);
+      --shadow:0 10px 30px rgba(0,0,0,0.08);
+      --radius:14px;
+      --max:1200px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Open Sans", Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+
+    a{ color:inherit; }
+
+    .container{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:0 18px;
+    }
+
+    header{
+      background:var(--navy);
+      color:#fff;
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow:0 2px 16px rgba(0,0,0,0.18);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height:1.15;
+    }
+
+    .brand .name{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      font-weight:700;
+      font-size:18px;
+    }
+
+    .brand .tag{
+      font-size:12px;
+      opacity:0.82;
+      margin-top:4px;
+    }
+
+    nav{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      opacity:0.92;
+    }
+
+    nav a:hover{
+      opacity:1;
+      text-decoration:underline;
+    }
+
+    .nav-cta{
+      background:var(--accent);
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:800;
+      text-decoration:none;
+      color:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+      transition:all .2s ease;
+    }
+
+    .nav-cta:hover{
+      background:#d86414;
+      transform:translateY(-2px);
+      box-shadow:0 10px 28px rgba(0,0,0,0.25);
+      text-decoration:none;
+    }
+
+    .dropdown{
+      position:relative;
+      display:flex;
+      align-items:center;
+    }
+
+    .dropdown-toggle{
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      opacity:0.92;
+      padding:6px 0;
+      color:#fff;
+    }
+
+    .dropdown-toggle:hover{
+      opacity:1;
+      text-decoration:underline;
+    }
+
+    .dropdown-menu{
+      position:absolute;
+      top:100%;
+      left:0;
+      min-width:270px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,0.08);
+      border-radius:12px;
+      box-shadow:0 14px 30px rgba(0,0,0,0.14);
+      padding:10px 0;
+      display:none;
+      z-index:1000;
+    }
+
+    .dropdown-menu a{
+      display:block;
+      padding:10px 16px;
+      color:var(--navy);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      opacity:1;
+      white-space:nowrap;
+    }
+
+    .dropdown-menu a:hover{
+      background:rgba(15,42,68,0.06);
+      color:var(--accent);
+      text-decoration:none;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu{
+      display:block;
+    }
+
+    .page-intro{
+      background:var(--muted);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      padding:34px 0;
+    }
+
+    .page-intro h1{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      margin:0 0 8px 0;
+      font-size:34px;
+      color:var(--navy);
+    }
+
+    .page-intro p{
+      margin:0;
+      color:var(--sub);
+      max-width:950px;
+    }
+
+    main{ padding:56px 0; }
+
+    .section-title{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      font-size:22px;
+      margin:0 0 6px 0;
+      color:var(--navy);
+    }
+
+    .section-sub{
+      margin:0 0 18px 0;
+      color:var(--sub);
+      max-width:950px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 36px rgba(0,0,0,0.12);
+    }
+
+    .thumb{
+      height:180px;
+      background:linear-gradient(135deg, rgba(15,42,68,0.12), rgba(244,122,32,0.10));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--sub);
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+      position:relative;
+    }
+
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .pad{ padding:16px; }
+
+    .card h2{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      margin:0 0 8px 0;
+      font-size:16px;
+      color:var(--navy);
+    }
+
+    .card p{
+      margin:0;
+      color:var(--sub);
+    }
+
+    footer{
+      background:#0b1f33;
+      color:#fff;
+      padding:40px 0;
+      margin-top:46px;
+    }
+
+    .foot{
+      display:grid;
+      grid-template-columns:1.2fr 1fr 1fr;
+      gap:18px;
+    }
+
+    .foot h4{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      margin:0 0 10px 0;
+    }
+
+    .foot a{
+      color:#fff;
+      text-decoration:none;
+      opacity:0.92;
+    }
+
+    .foot a:hover{
+      text-decoration:underline;
+      opacity:1;
+    }
+
+    .small{
+      font-size:12px;
+      opacity:0.78;
+      margin-top:14px;
+    }
+
+    @media (max-width: 980px){
+      .grid{ grid-template-columns:1fr; }
+      .foot{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="name">Gulf Coast Repair &amp; Machine Shop</div>
+        <div class="tag">Industrial Repair • Precision Machining • Fabrication</div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+          <a href="services.html" class="dropdown-toggle">Services <span style="font-size:11px;">▼</span></a>
+          <div class="dropdown-menu">
+            <a href="machining-services.html">Machining Services</a>
+            <a href="wellhead-components.html">Wellhead Components</a>
+            <a href="flow-control-components.html">Flow Control &amp; Connection Components</a>
+            <a href="downhole-equipment.html">Downhole Equipment</a>
+            <a href="oilfield-service-tools.html">Oilfield Service Tools</a>
+          </div>
+        </div>
+
+        <a href="capabilities.html">Capabilities</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="contact.html">Request a Quote</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="page-intro">
+  <div class="container">
+    <h1>Projects</h1>
+    <p>Real examples of machining, repair, and fabrication projects completed for industrial clients across the Gulf Coast.</p>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+    <h2 class="section-title">Project Highlights</h2>
+    <p class="section-sub">
+      Representative shop work that demonstrates our machining, repair, and fabrication capabilities. Add real photos over time — even a small gallery makes a big credibility difference.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="thumb">
+          <img src="3-3.png" alt="Valve Repair Example">
+        </div>
+        <div class="pad">
+          <h2>Oil &amp; Gas Valve Repair</h2>
+          <p>Downtime minimized with fast, reliable repair execution.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">Photo Placeholder</div>
+        <div class="pad">
+          <h2>Threading / Fit-Up Work</h2>
+          <p>Tight-tolerance work and fit-up on critical assemblies.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">Photo Placeholder</div>
+        <div class="pad">
+          <h2>Fabrication Example</h2>
+          <p>Modifications and fabricated components supporting industrial operations.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">Photo Placeholder</div>
+        <div class="pad">
+          <h2>Facility / Equipment</h2>
+          <p>1–2 wide facility shots plus a few close-ups of machines in action.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">Photo Placeholder</div>
+        <div class="pad">
+          <h2>Large-Capacity Machining</h2>
+          <p>VTL turning and horizontal boring for large, heavy components.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">Photo Placeholder</div>
+        <div class="pad">
+          <h2>Inspection / Marking</h2>
+          <p>Traceability and finishing support to meet customer requirements.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <h4>Gulf Coast Repair &amp; Machine Shop</h4>
+        <div>(361) 289-1273</div>
+        <div><a href="mailto:info@gulfcoastrepair.com">info@gulfcoastrepair.com</a></div>
+        <div class="small">Mockup framework — swap placeholders with shop photos as they’re approved.</div>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <div><a href="index.html">Home</a></div>
+        <div><a href="services.html">Services</a></div>
+        <div><a href="capabilities.html">Capabilities</a></div>
+        <div><a href="contact.html">Contact</a></div>
+      </div>
+      <div>
+        <h4>Photo Plan</h4>
+        <div style="opacity:.9;">Before/During/After, closeups of machining, and 1 facility-wide shot.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

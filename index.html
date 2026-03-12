@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gulf Coast Repair & Machine Shop</title>
+  <meta name="description" content="Gulf Coast Repair & Machine Shop landing page with mission and vision statement." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#0F2A44;
+      --accent:#F47A20;
+      --text:#ffffff;
+      --sub:rgba(255,255,255,0.82);
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      font-family:"Open Sans", Arial, Helvetica, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      padding:32px 20px 56px;
+      background:
+        linear-gradient(rgba(15,42,68,0.92), rgba(15,42,68,0.94)),
+        url("header-blueprint.png") center/cover no-repeat;
+      overflow-y:auto;
+    }
+
+    .page-shell{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .container{
+      max-width:950px;
+      width:100%;
+      text-align:center;
+      margin:0 auto;
+    }
+
+    .logo-wrap{
+      margin-bottom:34px;
+      opacity:0;
+      transform:translateY(14px);
+      animation:fadeUp 1s ease forwards;
+    }
+
+    .logo{
+      max-width:min(420px, 82vw);
+      width:100%;
+      height:auto;
+      display:block;
+      margin:0 auto;
+      object-fit:contain;
+    }
+
+    .mission-label,
+    .vision-label{
+      display:inline-block;
+      font-size:12px;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:var(--sub);
+      margin-bottom:12px;
+    }
+
+    .mission-wrap{
+      max-width:860px;
+      margin:0 auto;
+      min-height:170px;
+    }
+
+    .mission{
+      font-size:clamp(22px, 2.6vw, 34px);
+      line-height:1.5;
+      font-weight:600;
+      min-height:120px;
+    }
+
+    .cursor{
+      display:inline-block;
+      width:3px;
+      height:1.1em;
+      background:var(--accent);
+      margin-left:6px;
+      vertical-align:middle;
+      animation:blink 1s step-end infinite;
+    }
+
+    .cursor.hide{
+      opacity:0;
+      animation:none;
+    }
+
+    .vision-block{
+      margin-top:34px;
+      opacity:0;
+      transform:translateY(14px);
+      transition:opacity .8s ease, transform .8s ease;
+      max-width:860px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    .vision-block.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .vision-text{
+      font-size:clamp(17px, 2vw, 22px);
+      line-height:1.75;
+      color:var(--sub);
+      margin:0;
+    }
+
+    .enter-btn{
+      display:inline-block;
+      margin-top:42px;
+      padding:14px 28px;
+      background:var(--accent);
+      color:#fff;
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      font-weight:700;
+      text-decoration:none;
+      border-radius:12px;
+      box-shadow:0 12px 26px rgba(244,122,32,0.28);
+      opacity:0;
+      transform:translateY(12px);
+      pointer-events:none;
+      transition:
+        opacity .5s ease,
+        transform .5s ease,
+        filter .15s ease;
+    }
+
+    .enter-btn.show{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+
+    .enter-btn:hover{
+      filter:brightness(1.05);
+      text-decoration:none;
+    }
+
+    @keyframes blink{
+      0%, 50%{ opacity:1; }
+      50.01%, 100%{ opacity:0; }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(14px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media (max-width: 640px){
+      .mission-wrap{
+        min-height:220px;
+      }
+
+      body{
+        padding:24px 16px 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+    <div class="container">
+
+      <div class="logo-wrap">
+        <img src="GCRMLogoOutline.png" alt="Gulf Coast Repair &amp; Machine Shop logo" class="logo">
+      </div>
+
+      <div class="mission-wrap">
+        <div class="mission-label">Mission</div>
+        <div class="mission" id="typedMission"></div>
+      </div>
+
+      <div class="vision-block" id="visionBlock">
+        <div class="vision-label">Vision</div>
+        <p class="vision-text">
+          To be a trusted leader in precision manufacturing across multiple industries, recognized for large-scale capabilities, technical excellence, ethical service, and continuous improvement—creating long-term value for our customers, employees, and partners.
+        </p>
+      </div>
+
+      <a href="home.html" class="enter-btn" id="enterBtn">Explore Our Capabilities</a>
+
+    </div>
+  </div>
+
+  <script>
+    const missionText = "To deliver precision-manufactured components with uncompromising quality, integrity, and reliability, ensuring exceptional customer satisfaction.";
+    const typedMission = document.getElementById("typedMission");
+    const visionBlock = document.getElementById("visionBlock");
+    const enterBtn = document.getElementById("enterBtn");
+
+    let i = 0;
+    const speed = 28;
+    let cursorHideTimerStarted = false;
+
+    function startCursorHideTimer() {
+      if (cursorHideTimerStarted) return;
+      cursorHideTimerStarted = true;
+
+      setTimeout(() => {
+        const cursor = document.querySelector(".cursor");
+        if (cursor) {
+          cursor.classList.add("hide");
+        }
+      }, 5000);
+    }
+
+    function typeMission() {
+      if (i < missionText.length) {
+        typedMission.innerHTML =
+          missionText.substring(0, i + 1) + '<span class="cursor"></span>';
+        i++;
+
+        if (i === 1) {
+          startCursorHideTimer();
+        }
+
+        setTimeout(typeMission, speed);
+      } else {
+        typedMission.innerHTML =
+          missionText + '<span class="cursor"></span>';
+
+        setTimeout(() => {
+          visionBlock.classList.add("show");
+        }, 450);
+
+        setTimeout(() => {
+          enterBtn.classList.add("show");
+        }, 1100);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(typeMission, 650);
+    });
+  </script>
+
+</body>
+</html>

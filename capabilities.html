@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capabilities | Gulf Coast Repair & Machine Shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#0F2A44; --accent:#F47A20; --muted:#F4F6F8; --text:#1b1f23; --sub:#4a5560;
+      --border:rgba(0,0,0,0.08); --shadow:0 10px 30px rgba(0,0,0,0.08); --radius:14px; --max:1200px;
+    }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:"Open Sans", Arial, Helvetica, sans-serif; color:var(--text); line-height:1.6; }
+    .container{ max-width:var(--max); margin:0 auto; padding:0 18px; }
+
+    header{ background:var(--navy); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 16px rgba(0,0,0,0.18); }
+    .topbar{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0; flex-wrap:wrap; }
+    .brand .name{ font-family:"Montserrat"; font-weight:700; font-size:18px; }
+    .brand .tag{ font-size:12px; opacity:0.82; margin-top:4px; }
+    nav{ display:flex; gap:16px; flex-wrap:wrap; }
+    nav a{ color:#fff; text-decoration:none; font-weight:600; font-size:14px; opacity:0.92; }
+    nav a:hover{ opacity:1; text-decoration:underline; }
+    .nav-cta{ background:var(--accent); padding:10px 14px; border-radius:10px; font-weight:800; text-decoration:none; }
+
+    .page-hero{ background:var(--muted); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:34px 0; }
+    .page-hero h1{ font-family:"Montserrat"; margin:0 0 8px 0; font-size:34px; color:var(--navy); }
+    .page-hero p{ margin:0; color:var(--sub); max-width:950px; }
+
+    main{ padding:56px 0; }
+
+    .grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+    .card{ background:#fff; border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; }
+    .card h2{ font-family:"Montserrat"; margin:0 0 8px 0; font-size:18px; color:var(--navy); }
+    .card p{ margin:0 0 10px 0; color:var(--sub); }
+
+    .list{ margin:0; padding-left:18px; color:var(--sub); }
+    .list li{ margin:8px 0; }
+
+    /* optional: makes “Machine — description” look cleaner */
+    .list strong{ color:var(--navy); }
+
+    .note{
+      margin-top:18px;
+      padding:16px;
+      border:1px dashed rgba(15,42,68,0.25);
+      border-radius:var(--radius);
+      background:rgba(15,42,68,0.04);
+      color:var(--sub);
+    }
+
+    footer{ background:#0b1f33; color:#fff; padding:40px 0; margin-top:46px; }
+    .foot{ display:grid; grid-template-columns: 1.2fr 1fr 1fr; gap:18px; }
+    .foot h4{ font-family:"Montserrat"; margin:0 0 10px 0; }
+    .foot a{ color:#fff; text-decoration:none; opacity:0.92; }
+    .foot a:hover{ text-decoration:underline; opacity:1; }
+    .small{ font-size:12px; opacity:0.78; margin-top:14px; }
+
+    @media (max-width: 900px){
+      .grid{ grid-template-columns:1fr; }
+      .foot{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="name">Gulf Coast Repair &amp; Machine Shop</div>
+        <div class="tag">Industrial Repair • Precision Machining • Fabrication</div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="contact.html">Request a Quote</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Capabilities</h1>
+    <p>
+      Our facility combines large-capacity CNC equipment with versatile manual machining and finishing capabilities
+      to support industrial repair and manufacturing.
+    </p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <div class="grid">
+      <div class="card">
+        <h2>Large-Capacity Machining</h2>
+        <p>Large-part turning and boring for heavy industrial components.</p>
+        <ul class="list">
+          <li><strong>Shibaura TUE-150 Vertical Turning Lathe (VTL)</strong> — large-diameter vertical turning for heavy components.</li>
+          <li><strong>Shibaura BTD-110H Horizontal Boring Mills (R16 &amp; R18)</strong> — precision boring and milling for large, complex parts.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>CNC Machining</h2>
+        <p>CNC turning and machining center capability for industrial repair and manufacturing.</p>
+        <ul class="list">
+          <li><strong>OKUMA LB45 CNC Lathe</strong> — 12.25" hollow spindle, 26" swing, 24" turning.</li>
+          <li><strong>Okuma CNC Lathes</strong> — up to 22" swing/turning, 3⅝" hollow spindles.</li>
+          <li><strong>Okuma Machining Center (MCV)</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Manual Machining &amp; Shop Equipment</h2>
+        <p>Versatile manual capability for repair work, fit-up, and support operations.</p>
+        <ul class="list">
+          <li><strong>Engine Lathes</strong> — up to 30" swing, 144" between centers, up to 12½" hollow spindles.</li>
+          <li><strong>Bridgeport Vertical Milling Machines</strong></li>
+          <li><strong>Radial Arm Drilling Machines</strong></li>
+          <li><strong>Chevalier Surface Grinders</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Marking &amp; Finishing</h2>
+        <p>Marking, engraving, and finishing services that improve traceability and corrosion resistance.</p>
+        <ul class="list">
+          <li><strong>Schmidt Low Stress Marking System</strong></li>
+          <li><strong>Epilog CO₂ Laser Engraver</strong></li>
+          <li><strong>Epilog FiberMark Laser Engraver</strong></li>
+          <li><strong>Zinc Phosphate Coating System</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Material Handling</h2>
+        <p>Safe handling for large workpieces and staged jobs.</p>
+        <ul class="list">
+          <li><strong>Bridge Cranes</strong> — 5-ton capacity.</li>
+          <li><strong>Staging / Receiving Support</strong> (expand with details as approved)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Materials Machined</h2>
+        <p>Common alloys we machine include (not limited to):</p>
+        <ul class="list">
+          <li>4140 Alloy Steel, 4130 Alloy Steel</li>
+          <li>17-4 Stainless, 410 Stainless, 316 Stainless</li>
+          <li>Aluminum Bronze, Brass, Aluminum</li>
+          <li>Inconel, 9 Chrome, 13 Chrome</li>
+          <li>Other specialty alloys upon request</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <a class="nav-cta" href="GCRM-Capabilities-Sheet-Branded.pdf" target="_blank">
+Download Capabilities PDF
+</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <h4>Gulf Coast Repair &amp; Machine Shop</h4>
+        <div>(361) 289-1273</div>
+        <div><a href="mailto:info@gulfcoastrepair.com">info@gulfcoastrepair.com</a></div>
+        <div class="small">Mockup framework — swap placeholders with verified capacity numbers.</div>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <div><a href="index.html">Home</a></div>
+        <div><a href="services.html">Services</a></div>
+        <div><a href="projects.html">Projects</a></div>
+        <div><a href="contact.html">Contact</a></div>
+      </div>
+      <div>
+        <h4>Next Upgrade</h4>
+        <div style="opacity:.9;">Add shop photos, machine list photos, and a “Send drawings for quote” form.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

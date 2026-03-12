@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Machining Services | Gulf Coast Repair & Machine Shop</title>
+  <meta name="description" content="Gulf Coast Repair & Machine Shop provides CNC machining, manual machining, and EDM services for industrial and oilfield components requiring tight tolerances and reliable performance." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#0F2A44;
+      --steel:#5A6772;
+      --accent:#F47A20;
+      --bg:#EDE6E6;
+      --muted:#F4F6F8;
+      --text:#1b1f23;
+      --sub:#4a5560;
+      --card:#EDE6E6;
+      --border:rgba(0,0,0,0.08);
+      --shadow:0 10px 30px rgba(0,0,0,0.08);
+      --radius:14px;
+      --max:1200px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Open Sans", Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+
+    a{ color:inherit; }
+
+    .container{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:0 18px;
+    }
+
+    header{
+      background:var(--navy);
+      color:#fff;
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow:0 2px 16px rgba(0,0,0,0.18);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height:1.15;
+    }
+
+    .brand .name{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      font-weight:700;
+      letter-spacing:0.2px;
+      font-size:18px;
+    }
+
+    .brand .tag{
+      font-size:12px;
+      opacity:0.82;
+      margin-top:4px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    nav a{
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      opacity:0.92;
+      color:#fff;
+    }
+
+    nav a:hover{
+      opacity:1;
+      text-decoration:underline;
+    }
+
+    .nav-cta{
+      background:var(--accent);
+      color:white;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:800;
+      text-decoration:none;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+      transition:all .2s ease;
+    }
+
+    .nav-cta:hover{
+      background:#d86414;
+      transform:translateY(-2px);
+      box-shadow:0 10px 28px rgba(0,0,0,0.25);
+    }
+
+    .dropdown{
+      position:relative;
+      display:flex;
+      align-items:center;
+    }
+
+    .dropdown-toggle{
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      opacity:0.92;
+      padding:6px 0;
+      color:#fff;
+    }
+
+    .dropdown-toggle:hover{
+      opacity:1;
+      text-decoration:underline;
+    }
+
+    .dropdown-menu{
+      position:absolute;
+      top:100%;
+      left:0;
+      min-width:260px;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:12px;
+      box-shadow:0 14px 30px rgba(0,0,0,0.14);
+      padding:10px 0;
+      display:none;
+      z-index:1000;
+    }
+
+    .dropdown-menu a{
+      display:block;
+      padding:10px 16px;
+      color:var(--navy);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      opacity:1;
+      white-space:nowrap;
+    }
+
+    .dropdown-menu a:hover{
+      background:rgba(15,42,68,0.06);
+      color:var(--accent);
+      text-decoration:none;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu{
+      display:block;
+    }
+
+    main{ padding-top:22px; }
+
+    .breadcrumb{
+      font-size:13px;
+      margin-bottom:18px;
+      color:var(--sub);
+    }
+
+    .breadcrumb a{
+      text-decoration:none;
+    }
+
+    .breadcrumb a:hover{
+      text-decoration:underline;
+    }
+
+    section{ padding:64px 0; }
+
+    .section-muted{
+      background:var(--muted);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+    }
+
+    .section-title{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      font-size:28px;
+      margin:0 0 10px 0;
+      letter-spacing:0.2px;
+    }
+
+    .section-sub{
+      margin:0 0 26px 0;
+      color:var(--sub);
+      max-width:860px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 36px rgba(0,0,0,0.12);
+    }
+
+    .card h3{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      margin:0 0 8px 0;
+      font-size:18px;
+      color:var(--navy);
+    }
+
+    .card p{
+      margin:0 0 14px 0;
+      color:var(--sub);
+    }
+
+    .pill{
+      display:inline-block;
+      background:rgba(15,42,68,0.08);
+      color:var(--navy);
+      font-weight:700;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      margin-bottom:10px;
+    }
+
+    .cta{
+      background:var(--navy);
+      color:#fff;
+      border-radius:var(--radius);
+      padding:26px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      box-shadow:0 16px 40px rgba(0,0,0,0.18);
+    }
+
+    .cta h3{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      margin:0 0 6px 0;
+      font-size:20px;
+    }
+
+    .cta p{
+      margin:0;
+      opacity:0.9;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 20px;
+      border-radius:12px;
+      font-weight:800;
+      text-decoration:none;
+      font-size:14px;
+      letter-spacing:0.2px;
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 10px 22px rgba(244,122,32,0.25);
+      transition:transform 120ms ease, filter 120ms ease;
+    }
+
+    .btn:hover{
+      filter:brightness(1.06);
+      transform:translateY(-1px);
+      text-decoration:none;
+    }
+
+    footer{
+      background:#0b1f33;
+      color:#fff;
+      padding:40px 0;
+      margin-top:10px;
+    }
+
+    .foot{
+      display:grid;
+      grid-template-columns:1.2fr 1fr 1fr;
+      gap:18px;
+    }
+
+    .foot h4{
+      font-family:"Montserrat", Arial, Helvetica, sans-serif;
+      margin:0 0 10px 0;
+    }
+
+    .foot a{
+      color:#fff;
+      text-decoration:none;
+      opacity:0.92;
+    }
+
+    .foot a:hover{
+      text-decoration:underline;
+      opacity:1;
+    }
+
+    .small{
+      font-size:12px;
+      opacity:0.78;
+      margin-top:14px;
+    }
+
+    @media (max-width: 900px){
+      .grid-3{ grid-template-columns:1fr; }
+      .foot{ grid-template-columns:1fr; }
+    }
+
+    @media (max-width: 520px){
+      nav{ gap:12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="name">Gulf Coast Repair &amp; Machine Shop</div>
+        <div class="tag">Industrial Repair • Precision Machining • Fabrication</div>
+      </div>
+
+      <nav>
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+          <a href="services.html" class="dropdown-toggle">Services <span style="font-size:11px;">▼</span></a>
+          <div class="dropdown-menu">
+            <a href="machining-services.html">Machining Services</a>
+            <a href="wellhead-components.html">Wellhead Components</a>
+            <a href="flow-control-components.html">Flow Control &amp; Connection Components</a>
+            <a href="downhole-equipment.html">Downhole Equipment</a>
+            <a href="oilfield-service-tools.html">Oilfield Service Tools</a>
+          </div>
+        </div>
+
+        <a href="capabilities.html">Capabilities</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="contact.html">Request a Quote</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <a href="services.html">Services</a> / Machining Services
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h1 class="section-title">Machining Services</h1>
+      <p class="section-sub">
+        Gulf Coast Repair &amp; Machine Shop provides precision CNC, manual, and EDM machining services for industrial and oilfield components requiring tight tolerances, durability, and reliable performance.
+      </p>
+
+      <h2 class="section-title">Core Machining Services</h2>
+      <p class="section-sub">
+        Our shop supports a wide range of machining and repair requirements, from standard production support to specialized oilfield component work.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="pill">CNC</div>
+          <h3>CNC Machining</h3>
+          <p>Precision CNC machining for complex components requiring repeatability, dimensional control, and reliable performance.</p>
+        </div>
+
+        <div class="card">
+          <div class="pill">Manual</div>
+          <h3>Manual Machining</h3>
+          <p>Manual machining support for repair work, one-off parts, specialty modifications, and difficult-to-source industrial components.</p>
+        </div>
+
+        <div class="card">
+          <div class="pill">EDM</div>
+          <h3>EDM Machining</h3>
+          <p>Electrical discharge machining for hardened materials, intricate geometries, and tight-tolerance features.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-muted">
+    <div class="container">
+      <h2 class="section-title">Why Customers Use Gulf Coast Repair &amp; Machine Shop</h2>
+      <p class="section-sub">
+        We understand the demands of industrial and oilfield work, where turnaround time, fit, performance, and reliability matter.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="pill">Experience</div>
+          <h3>Oilfield-Focused Work</h3>
+          <p>We support the repair and machining needs of components used in wellhead, downhole, refinery, and intervention environments.</p>
+        </div>
+
+        <div class="card">
+          <div class="pill">Support</div>
+          <h3>Repair &amp; Manufacturing</h3>
+          <p>Our shop supports both rebuild work and new part manufacturing, giving customers a flexible machining resource.</p>
+        </div>
+
+        <div class="card">
+          <div class="pill">Reliability</div>
+          <h3>Critical Component Attention</h3>
+          <p>From sealing surfaces to threaded features and specialty applications, we focus on the details that affect field performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h3>Need machining support for a critical component?</h3>
+          <p>Send your drawings, dimensions, photos, or job details and our team will review the project.</p>
+        </div>
+        <a class="btn" href="contact.html">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <h4>Gulf Coast Repair &amp; Machine Shop</h4>
+        <div>(361) 289-1273</div>
+        <div><a href="mailto:info@gulfcoastrepair.com">info@gulfcoastrepair.com</a></div>
+        <div class="small">Industrial machining and oilfield component support across the Gulf Coast.</div>
+      </div>
+
+      <div>
+        <h4>Pages</h4>
+        <div><a href="services.html">Services</a></div>
+        <div><a href="capabilities.html">Capabilities</a></div>
+        <div><a href="projects.html">Projects</a></div>
+        <div><a href="contact.html">Contact</a></div>
+      </div>
+
+      <div>
+        <h4>Service Focus</h4>
+        <div style="opacity:.9;">
+          CNC machining, manual machining, EDM, and industrial component support.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
